@@ -4,7 +4,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/lance0)
 
-Share terminal output instantly via [punt.sh](https://punt.sh) - quick, colorful, ephemeral.
+Share terminal output with ANSI colors, syntax highlighting, and expiring pastes.
+
+> **Hosted service retired.** Punt is no longer deployed at `punt.sh`. The source remains available and the repository is not archived. To use Punt, [self-host it](#self-hosting) and set `PUNT_API_URL` to your instance before using the CLI.
 
 ## Features
 
@@ -30,6 +32,12 @@ npx @lance0/punt
 ```
 
 ## Quick Start
+
+Start your [self-hosted instance](#self-hosting), then point the CLI at it. The CLI still defaults to the former hosted endpoint if you leave `PUNT_API_URL` unset.
+
+```bash
+export PUNT_API_URL=http://localhost:3000
+```
 
 ```bash
 # Pipe any command output
@@ -65,7 +73,7 @@ punt logout    # Sign out
 **Benefits:**
 - Extended TTL: up to 30 days (vs 7 days anonymous)
 - Higher rate limits: 1000/day (vs 100/day)
-- Manage pastes from your [dashboard](https://punt.sh/me)
+- Manage pastes from your dashboard at `/me` on your instance
 
 ## CLI Commands
 
@@ -89,15 +97,15 @@ No CLI? Use curl directly:
 
 ```bash
 # Create paste
-command | curl -X POST --data-binary @- https://punt.sh/api/paste
+command | curl -X POST --data-binary @- http://localhost:3000/api/paste
 
 # With options
 command | curl -H "X-TTL: 1h" -H "X-Burn-After-Read: 1" \
-  -X POST --data-binary @- https://punt.sh/api/paste
+  -X POST --data-binary @- http://localhost:3000/api/paste
 
 # Syntax highlighting
 cat file.ts | curl -H "X-Language: typescript" \
-  -X POST --data-binary @- https://punt.sh/api/paste
+  -X POST --data-binary @- http://localhost:3000/api/paste
 ```
 
 ### Response
@@ -105,8 +113,8 @@ cat file.ts | curl -H "X-Language: typescript" \
 ```
 🏈 Punted!
 
-   URL  https://punt.sh/abc123
-   Raw  https://punt.sh/abc123/raw
+   URL  http://localhost:3000/abc123
+   Raw  http://localhost:3000/abc123/raw
    Expires in 24h
    Delete key: xyz789abc
 ```
@@ -118,7 +126,7 @@ Response headers include:
 
 ## API Reference
 
-See [punt.sh/docs](https://punt.sh/docs) for full API documentation.
+Open `/docs` on your self-hosted instance for full API documentation.
 
 ### Endpoints
 
@@ -165,7 +173,7 @@ bun run dev
 |----------|-------------|
 | `TURSO_DATABASE_URL` | Turso database URL |
 | `TURSO_AUTH_TOKEN` | Turso auth token |
-| `BASE_URL` | Public URL (default: https://punt.sh) |
+| `BASE_URL` | Set to your instance’s public URL (or `http://localhost:3000` for local development) |
 | `PORT` | Server port (default: 3000) |
 | `TRUSTED_PROXY` | Set to `true` when behind a trusted proxy (Vercel, Cloudflare) |
 | `GITHUB_CLIENT_ID` | GitHub OAuth client ID |

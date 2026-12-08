@@ -1,6 +1,8 @@
 # @lance0/punt
 
-Share terminal output instantly via [punt.sh](https://punt.sh) - quick, colorful, ephemeral.
+Share terminal output with ANSI colors, syntax highlighting, and expiring pastes.
+
+> **Hosted service retired.** Punt is no longer deployed at `punt.sh`. The CLI still defaults to the former hosted endpoint. [Self-host Punt](https://github.com/lance0/punt#self-hosting) and set `PUNT_API_URL` to your instance before using the CLI.
 
 ## Install
 
@@ -17,6 +19,10 @@ bunx @lance0/punt
 ```
 
 ## Usage
+
+```bash
+export PUNT_API_URL=http://localhost:3000
+```
 
 ```bash
 # Share a file (auto-detects language from extension)
@@ -71,6 +77,5 @@ punt logout    # Sign out
 
 ## Links
 
-- Website: https://punt.sh
-- Docs: https://punt.sh/docs
+- [Self-hosting guide](https://github.com/lance0/punt#self-hosting)
 - GitHub: https://github.com/lance0/punt
